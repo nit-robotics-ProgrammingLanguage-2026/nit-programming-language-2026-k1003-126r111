@@ -30,19 +30,21 @@ Student data[18] = {
     {22, "山本弘",   21, 55}
 };
 
-    int a, b;
-    if (scanf("%d %d", &a, &b) != 2) return 0;
+      int a, b;
+    int i, best;
 
-    int max = -1;
-    int maxno = 0;
-    for (int i = a; i < b; i++)
-    {
-        if (data[i].e >= max)
-        {
-            max = data[i].e;
-            maxno = i;
+    if (scanf("%d %d", &a, &b) != 2)
+        return 0;
+
+    best = a;
+
+    for (i = a + 1; i <= b; i++) {
+        if (data[i].e > data[best].e) {
+            best = i;
         }
     }
-    printf("%d", data[maxno].id);
+
+    printf("%d\n", data[best].id);
+
     return 0;
 }
